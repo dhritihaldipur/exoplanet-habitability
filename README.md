@@ -1,21 +1,26 @@
 # Finding Earth's Twins: Ranking Exoplanets by Earth-Likeness
 
-Which known exoplanets are most similar to Earth? I used real data from the
-NASA Exoplanet Archive to rank rocky planets by how close they are to Earth
-in size, temperature, and starlight received.
+An exploratory data analysis of the NASA Exoplanet Archive ranking rocky exoplanets by physical similarity to Earth across radius, equilibrium temperature, and stellar insolation.
 
-## How it works
-1. Cleaned the NASA data and kept rocky planets (radius 0.5 to 1.6 Earth radii)
-2. Measured each planet's gap from Earth in radius, temperature, and insolation
-3. Converted each gap into a 0 to 1 similarity score: 1 / (1 + gap)
-4. Averaged the three scores into one Earth-likeness score and ranked the planets
+## Methodology
 
-## Result
-Top 5: Teegarden's Star b, TOI-700 d, Kepler-1649 c, Wolf 1069 b, TOI-700 e
+1. **Filtering:** Cleaned raw NASA Exoplanet Archive records and filtered for likely rocky planets with radii between `0.5` and `1.6` Earth radii ($R_\oplus$).
+2. **Feature Gap:** Computed each planet's normalized deviation from Earth across three parameters: planetary radius, equilibrium temperature, and incident stellar flux (insolation).
+3. **Similarity Scoring:** Mapped each parameter gap onto a `[0, 1]` scale using `score = 1 / (1 + gap)` and averaged the three component scores into a composite **Earth-Likeness Score**.
+
+## Results
+
+Top 5 highest-scoring candidates in the filtered dataset:
+1. **Teegarden's Star b**
+2. **TOI-700 d**
+3. **Kepler-1649 c**
+4. **Wolf 1069 b**
+5. **TOI-700 e**
 
 ## Limitations
-This is a similarity score, not proof of habitability. It ignores atmosphere,
-water, and stellar activity, and it weights all three features equally.
+* Measures physical parameter similarity rather than true habitability—atmospheric composition, surface water, magnetic fields, and host-star flare activity are not modeled.
+* Assigns equal weight (`1/3` each) to radius, temperature, and insolation.
 
-## Tools
-Python, pandas, matplotlib, seaborn (Google Colab)
+## Tools & Usage
+* **Stack:** Python, Pandas, NumPy, Matplotlib, Seaborn (Google Colab)
+* Open the notebook in Google Colab or Jupyter (`exoplanet_habitability.ipynb` — *update filename to match your repo*) and run all cells to reproduce the filtering, scoring, and plots.
